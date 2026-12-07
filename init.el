@@ -364,6 +364,7 @@ This function should only modify configuration layer settings."
        templates
        pass
        (mu4e :variables
+         mu4e-installation-path "/opt/homebrew/share/emacs/site-lisp/mu/mu4e"
          mu4e-enable-mode-line t)
        ;; notmuch
        ;; My personal layers

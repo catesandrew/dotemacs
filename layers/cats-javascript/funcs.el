@@ -691,7 +691,7 @@
 (defun cats/react-native-metro-stop ()
   "Kill the running Metro bundler process, if any."
   (interactive)
-  (if-let ((proc (get-buffer-process "*metro*")))
+  (if-let* ((proc (get-buffer-process "*metro*")))
       (kill-process proc)
     (message "No Metro process running")))
 

@@ -75,7 +75,7 @@
         mu4e-compose-format-flowed t
         ;; don't keep message buffers around
         message-kill-buffer-on-exit t
-        mu4e-installation-path "/usr/local/share/emacs/site-lisp"
+        mu4e-installation-path "/opt/homebrew/share/emacs/site-lisp/mu/mu4e"
         mu4e-use-maildirs-extension t
         mu4e-enable-notifications nil
         mu4e-date-format "%y/%m/%d"

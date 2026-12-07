@@ -243,7 +243,7 @@ symbols, emojis, greek letters, as well as fall backs for."
           (projectile-curr (cats//projectile-curr frame))
           (origin-buffer-file-name (buffer-file-name))
           (projectile-require-project-root t))
-    (condition-case nil
+    (condition-case err
       (progn
         (projectile-project-root)
         (let* ((project-root (projectile-project-root))
@@ -256,7 +256,9 @@ symbols, emojis, greek letters, as well as fall backs for."
                   (not (string= project-root projectile-curr)))
             (cats/run-project-hook project-root name))))
       (error
-        (message "Project Hook Initialization Failed")
+        ;; Outside a project projectile-project-root signals; that's expected, stay quiet.
+        (when (projectile-project-p)
+          (message "Project Hook Initialization Failed: %S" err))
         nil))))
 
 
